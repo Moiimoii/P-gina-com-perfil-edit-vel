@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Perfil Interativo</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f0f0f0;
+    }
+
+    .perfil {
+        background: white;
+        width: 300px;
+        margin: 50px auto;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    #foto {
+        width: 120px;
+        height: 120px;
+        background-color: gray;
+        margin: 0 auto 15px;
+        border-radius: 50%;
+    }
+
+    button {
+        margin: 5px;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+    #menuEdicao {
+        display: none;
+        margin-top: 10px;
+    }
+
+    input {
+        padding: 5px;
+        margin-top: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Meu Perfil</h1>
+
+<div class="perfil">
+    <div id="foto"></div>
+
+    <h2 id="nome">Moisés</h2>
+
+    <p id="descricao">Gosto de programação, teatro e games.</p>
+
+    <button onclick="mostrarMenu()">Editar</button>
+
+    <div id="menuEdicao">
+        <br>
+
+        <input type="text" id="inputNome" placeholder="Novo nome">
+        <br>
+        <button onclick="mudarNome()">Mudar nome</button>
+
+        <br><br>
+
+        <input type="color" id="inputCor">
+        <br>
+        <button onclick="mudarCor()">Mudar cor do perfil</button>
+
+        <br><br>
+
+        <input type="text" id="inputDescricao" placeholder="Nova descrição">
+        <br>
+        <button onclick="mudarDescricao()">Mudar descrição</button>
+    </div>
+</div>
+
+<script>
+    function mostrarMenu() {
+        let menu = document.getElementById("menuEdicao");
+        menu.style.display = (menu.style.display === "none") ? "block" : "none";
+    }
+
+    function mudarNome() {
+        let novoNome = document.getElementById("inputNome").value;
+        if(novoNome !== "") {
+            document.getElementById("nome").innerText = novoNome;
+            alert("Nome alterado!");
+        }
+    }
+
+    function mudarCor() {
+        let novaCor = document.getElementById("inputCor").value;
+        document.getElementById("foto").style.backgroundColor = novaCor;
+        alert("Cor alterada!");
+    }
+
+    function mudarDescricao() {
+        let novaDescricao = document.getElementById("inputDescricao").value;
+        if(novaDescricao !== "") {
+            document.getElementById("descricao").innerText = novaDescricao;
+            alert("Descrição atualizada!");
+        }
+    }
+</script>
+
+</body>
+</html>
